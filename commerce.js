@@ -65,7 +65,6 @@ export const pool = usePg
   ? new pg.Pool({
       connectionString: process.env.DATABASE_URL,
       max: 10,
-      ssl: { rejectUnauthorized: false },
     })
   : null;
 const file = process.env.DB_PATH || "var/twiggy.sqlite";
