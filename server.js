@@ -286,7 +286,7 @@ server.listen(
   process.env.HOST || "0.0.0.0",
   () => {
     console.log(
-      "Twiggy Genie listening on http://localhost:" +
+      "Twiggy Genie listening on http://" + server.address().address + ":" +
         server.address().port +
         " (" +
         (usePg ? "postgres" : "sqlite") +
