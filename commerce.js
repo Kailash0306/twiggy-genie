@@ -65,8 +65,20 @@ export const pool = usePg
   ? new pg.Pool({
       connectionString: process.env.DATABASE_URL,
       max: 10,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000,
     })
   : null;
+if (pool) {
+  pool.on("error", (err) => {
+    const code = err?.code || err?.name || "UNKNOWN";
+    const msg = String(err?.message || "").replace(
+      /postgres(?:ql)?:\/\/\S+/gi,
+      "[redacted]",
+    );
+    console.error("Postgres pool error:", code, msg);
+  });
+}
 const file = process.env.DB_PATH || "var/twiggy.sqlite";
 if (!usePg && file !== ":memory:") mkdirSync(dirname(file), { recursive: true });
 export const db = usePg ? null : new DatabaseSync(file);
