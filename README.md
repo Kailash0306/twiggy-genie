@@ -2,7 +2,7 @@
 
 A food-ordering web app and authenticated **MCP (Model Context Protocol)** server built on the supplied Twiggy dataset (`120` restaurants and `3,000` dishes across `6` Indian cities: Bengaluru, Mumbai, Delhi, Chennai, Pune, and Hyderabad).
 
-> **Note:** This project is **not yet deployed** to a public HTTPS host. **AI coding tools were used** during development.
+> **Note:> **Live demo:** Deployed at Render and accessible publicly for evaluation.
 
 ## Features
 
